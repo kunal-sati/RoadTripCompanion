@@ -5,6 +5,13 @@ plugins {
     alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
 }
 
+// Read API keys from local.properties
+val localPropertiesFile = rootProject.file("local.properties")
+val localProperties = java.util.Properties()
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
+}
+
 android {
     namespace = "com.example.roadtripcompanion"
     compileSdk = 35
@@ -17,6 +24,16 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        
+        // Add API keys as build config fields
+        buildConfigField("String", "GOOGLE_MAPS_API_KEY", 
+            "\"${localProperties.getProperty("GOOGLE_MAPS_API_KEY") ?: ""}\"") 
+        buildConfigField("String", "FIREBASE_API_KEY", 
+            "\"${localProperties.getProperty("FIREBASE_API_KEY") ?: ""}\"") 
+            
+        // Add API key as resource value
+        resValue("string", "google_maps_key", 
+            localProperties.getProperty("GOOGLE_MAPS_API_KEY") ?: "")
     }
 
     buildTypes {
@@ -37,6 +54,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -54,6 +72,8 @@ dependencies {
     // Google Maps & Location Services
     implementation("com.google.android.gms:play-services-maps:18.2.0")
     implementation("com.google.android.gms:play-services-location:21.0.1")
+    implementation("com.google.android.libraries.places:places:3.3.0")
+    implementation("com.google.maps.android:android-maps-utils:3.4.0")
 
     // Firebase (using BoM for version management)
     implementation(platform("com.google.firebase:firebase-bom:33.15.0"))
@@ -65,6 +85,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.6.2")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2")
 
+    // Audio recording and streaming
+    implementation("androidx.media:media:1.6.0")
 
 }
 

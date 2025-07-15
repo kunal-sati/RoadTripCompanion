@@ -2,7 +2,13 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.RoadTripCompanion" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/primary_light</item>
+        <item name="colorSecondary">@color/secondary_light</item>
+        <item name="colorSurface">@color/surface_light</item>
+        <item name="android:colorBackground">@color/background_light</item>
+        <item name="colorOnPrimary">@color/on_primary_light</item>
+        <item name="colorOnSecondary">@color/on_secondary_light</item>
+        <item name="colorOnSurface">@color/on_surface_light</item>
     </style>
 
     <style name="Theme.RoadTripCompanion" parent="Base.Theme.RoadTripCompanion" />

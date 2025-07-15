@@ -10,6 +10,7 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.os.Build
 import android.os.IBinder
+import android.content.pm.ServiceInfo
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import com.google.android.gms.location.*
@@ -28,7 +29,11 @@ class LocationService : Service() {
         tripId = getSharedPreferences("trip_prefs", MODE_PRIVATE)
             .getString("trip_id", null) ?: return
 
-        startForeground(1, createNotification())
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(1, createNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
+        } else {
+            startForeground(1, createNotification())
+        }
 
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 

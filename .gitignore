@@ -13,3 +13,17 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Firebase configuration (contains sensitive data)
+app/google-services.json
+
+# API Keys and sensitive files
+*.key
+*.pem
+*.keystore
+*.jks
+
+# Environment files
+.env
+.env.local
+.env.production

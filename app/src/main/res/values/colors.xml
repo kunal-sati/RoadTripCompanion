@@ -3,4 +3,31 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="purple_500">#6200EE</color>
+    <color name="purple_700">#3700B3</color>
+    <color name="blue_600">#1E88E5</color>
+    <color name="signal_break">#FF4444</color>
+    <color name="signal_help">#FF8800</color>
+    <color name="signal_reached">#44AA44</color>
+    
+    <!-- Light Theme Colors -->
+    <color name="primary_light">#1976D2</color>
+    <color name="primary_variant_light">#1565C0</color>
+    <color name="secondary_light">#FF9800</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="background_light">#FAFAFA</color>
+    <color name="on_primary_light">#FFFFFF</color>
+    <color name="on_secondary_light">#FFFFFF</color>
+    <color name="on_surface_light">#000000</color>
+    <color name="on_background_light">#000000</color>
+    
+    <!-- Dark Theme Colors -->
+    <color name="primary_dark">#2196F3</color>
+    <color name="primary_variant_dark">#1976D2</color>
+    <color name="secondary_dark">#FFC107</color>
+    <color name="surface_dark">#121212</color>
+    <color name="background_dark">#121212</color>
+    <color name="on_primary_dark">#000000</color>
+    <color name="on_secondary_dark">#000000</color>
+    <color name="on_surface_dark">#FFFFFF</color>
+    <color name="on_background_dark">#FFFFFF</color>
 </resources>
