@@ -27,3 +27,19 @@ app/google-services.json
 .env
 .env.local
 .env.production
+.env.development
+.env.staging
+
+# Backup files that might contain sensitive data
+*.backup
+*.bak
+*.swp
+*.swo
+*~
+
+# Log files that might contain sensitive information
+*.log
+
+# Temporary files
+*.tmp
+*.temp

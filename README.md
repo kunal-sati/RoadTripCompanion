@@ -47,6 +47,8 @@ A real-time location sharing and communication app for road trips.
 - **NEVER commit `local.properties` or `google-services.json` to version control**
 - These files contain sensitive API keys and should remain local to your development environment
 - The `.gitignore` file is configured to exclude these sensitive files
+- A pre-commit hook is included in `.git/hooks/pre-commit` to prevent accidental commits of sensitive data
+- See [SECURITY.md](SECURITY.md) for comprehensive security guidelines
 
 ## API Keys Required
 
