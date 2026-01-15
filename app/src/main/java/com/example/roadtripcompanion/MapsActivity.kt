@@ -332,11 +332,9 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback {
         memberListText = findViewById(R.id.memberListText)
         memberDistancesText = findViewById(R.id.memberDistancesText)
 
-        locationRequest = com.google.android.gms.location.LocationRequest.create().apply {
-            interval = 10000  // 10 seconds
-            fastestInterval = 5000  // Minimum delay
-            priority = com.google.android.gms.location.LocationRequest.PRIORITY_HIGH_ACCURACY
-        }
+        locationRequest = com.google.android.gms.location.LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 10000)
+            .setMinUpdateIntervalMillis(5000)
+            .build()
 
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(locationResult: LocationResult) {
@@ -734,11 +732,9 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback {
         super.onResume()
         if (::fusedLocationClient.isInitialized &&
             ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-            val locationRequest = LocationRequest.create().apply {
-                interval = 10000
-                fastestInterval = 5000
-                priority = LocationRequest.PRIORITY_HIGH_ACCURACY
-            }
+            val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 10000)
+                .setMinUpdateIntervalMillis(5000)
+                .build()
             fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, mainLooper)
         }
     }
@@ -792,19 +788,17 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback {
         listenForOtherUsers()
         
         // Initial distance calculation
-        android.os.Handler().postDelayed({
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
             updateMemberDistances()
         }, 2000) // Delay to allow location to be available
     }
     
     private fun requestCurrentLocation() {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-            val currentLocationRequest = LocationRequest.create().apply {
-                priority = LocationRequest.PRIORITY_HIGH_ACCURACY
-                interval = 1000
-                fastestInterval = 500
-                numUpdates = 1 // Only get one update
-            }
+            val currentLocationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 1000)
+                .setMinUpdateIntervalMillis(500)
+                .setMaxUpdates(1)
+                .build()
             
             val singleLocationCallback = object : LocationCallback() {
                 override fun onLocationResult(locationResult: LocationResult) {
@@ -1268,11 +1262,9 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback {
     private fun startNavigationTracking() {
         if (!isNavigating) return
         
-        val locationRequest = LocationRequest.create().apply {
-            interval = 2000 // Update every 2 seconds during navigation
-            fastestInterval = 1000
-            priority = Priority.PRIORITY_HIGH_ACCURACY
-        }
+        val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 2000)
+            .setMinUpdateIntervalMillis(1000)
+            .build()
         
         val navigationCallback = object : LocationCallback() {
             override fun onLocationResult(result: LocationResult) {

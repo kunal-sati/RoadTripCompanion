@@ -192,12 +192,11 @@
         android:id="@+id/fabTripInfo"
         android:layout_width="104dp"
         android:layout_height="95dp"
-        android:layout_alignParentEnd="true"
+        android:layout_alignParentStart="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginStart="150dp"
+        android:layout_marginStart="11dp"
         android:layout_marginTop="150dp"
-        android:layout_marginEnd="81dp"
-        android:layout_marginBottom="10dp"
+        android:layout_marginBottom="237dp"
         android:contentDescription="Trip Info"
         android:src="@android:drawable/ic_menu_info_details" />
 
@@ -374,33 +373,34 @@
     </LinearLayout>
 
     <!-- Push-to-Talk Button (Prominent walkie-talkie button) -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/pushToTalkButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_alignParentBottom="true"
-        android:layout_marginBottom="20dp"
-        android:contentDescription="Push to Talk"
-        android:src="@android:drawable/ic_btn_speak_now"
-        app:fabSize="normal"
-        app:backgroundTint="@color/signal_help"
-        android:elevation="8dp" />
 
     <!-- Chat Section (Collapsible) -->
 
     <!-- Chat Panel (Initially hidden) -->
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/pushToTalkButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginBottom="364dp"
+        android:contentDescription="Push to Talk"
+        android:elevation="8dp"
+        android:src="@android:drawable/ic_btn_speak_now"
+        app:backgroundTint="@color/signal_help"
+        app:fabSize="normal" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabChat"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
+        android:layout_alignParentStart="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginStart="80dp"
+        android:layout_marginStart="14dp"
         android:layout_marginTop="80dp"
-        android:layout_marginEnd="7dp"
-        android:layout_marginBottom="80dp"
+        android:layout_marginBottom="299dp"
         android:contentDescription="Chat"
         android:src="@android:drawable/ic_menu_send" />
 

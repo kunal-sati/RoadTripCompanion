@@ -3,11 +3,13 @@ package com.example.roadtripcompanion
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.AudioTrack
 import android.media.MediaRecorder
+import android.os.Build
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import com.google.firebase.firestore.FirebaseFirestore
@@ -139,14 +141,31 @@ class SimpleAudioManager(
     
     private fun initializeAudioTrack() {
         try {
-            audioTrack = AudioTrack(
-                AudioManager.STREAM_MUSIC,
-                sampleRate,
-                channelOutConfig,
-                audioFormat,
-                bufferSize,
-                AudioTrack.MODE_STREAM
-            )
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                audioTrack = AudioTrack.Builder()
+                    .setAudioAttributes(AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build())
+                    .setAudioFormat(AudioFormat.Builder()
+                        .setEncoding(audioFormat)
+                        .setSampleRate(sampleRate)
+                        .setChannelMask(channelOutConfig)
+                        .build())
+                    .setBufferSizeInBytes(bufferSize)
+                    .setTransferMode(AudioTrack.MODE_STREAM)
+                    .build()
+            } else {
+                @Suppress("DEPRECATION")
+                audioTrack = AudioTrack(
+                    AudioManager.STREAM_MUSIC,
+                    sampleRate,
+                    channelOutConfig,
+                    audioFormat,
+                    bufferSize,
+                    AudioTrack.MODE_STREAM
+                )
+            }
             
             val state = audioTrack?.state
             Log.d(TAG, "AudioTrack state: $state")

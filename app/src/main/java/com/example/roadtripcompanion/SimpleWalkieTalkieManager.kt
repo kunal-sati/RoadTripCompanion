@@ -3,11 +3,13 @@ package com.example.roadtripcompanion
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.AudioTrack
 import android.media.MediaRecorder
+import android.os.Build
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import com.google.firebase.firestore.FirebaseFirestore
@@ -85,14 +87,31 @@ class SimpleWalkieTalkieManager(
             }
             
             // Initialize audio playback
-            audioTrack = AudioTrack(
-                AudioManager.STREAM_MUSIC,
-                sampleRate,
-                AudioFormat.CHANNEL_OUT_MONO,
-                audioFormat,
-                bufferSize * 2,
-                AudioTrack.MODE_STREAM
-            )
+            audioTrack = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                AudioTrack.Builder()
+                    .setAudioAttributes(AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build())
+                    .setAudioFormat(AudioFormat.Builder()
+                        .setEncoding(audioFormat)
+                        .setSampleRate(sampleRate)
+                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                        .build())
+                    .setBufferSizeInBytes(bufferSize * 2)
+                    .setTransferMode(AudioTrack.MODE_STREAM)
+                    .build()
+            } else {
+                @Suppress("DEPRECATION")
+                AudioTrack(
+                    AudioManager.STREAM_MUSIC,
+                    sampleRate,
+                    AudioFormat.CHANNEL_OUT_MONO,
+                    audioFormat,
+                    bufferSize * 2,
+                    AudioTrack.MODE_STREAM
+                )
+            }
             
             // Check if AudioTrack was initialized successfully
             if (audioTrack?.state != AudioTrack.STATE_INITIALIZED) {
@@ -140,6 +159,7 @@ class SimpleWalkieTalkieManager(
         // Set audio mode for better voice quality
         val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
+        @Suppress("DEPRECATION")
         audioManager.isSpeakerphoneOn = true
         
         // Start recording and streaming

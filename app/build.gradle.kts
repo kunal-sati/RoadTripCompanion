@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -7,7 +9,7 @@ plugins {
 
 // Read API keys from local.properties
 val localPropertiesFile = rootProject.file("local.properties")
-val localProperties = java.util.Properties()
+val localProperties = Properties()
 if (localPropertiesFile.exists()) {
     localProperties.load(localPropertiesFile.inputStream())
 }
